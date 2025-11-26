@@ -1,0 +1,49 @@
+# =============================
+#   Kafka Producer Configuration
+# =============================
+
+kafka:
+  bootstrap_servers: "localhost:9092"
+  topic: "health_data"
+  client_id: "sensor-simulator-producer"
+  acks: "all"                 # "all" = meilleure garantie de livraison
+  linger_ms: 5                # attente avant envoi (ms)
+  max_request_size: 1048576   # 1MB
+
+producer_settings:
+  send_interval_seconds: 1    # fréquence d’envoi pour chaque athlète
+  athletes: ["ath_01", "ath_02", "ath_03"]
+
+sensor_settings:
+  heart_rate:
+    min: 50
+    max: 180
+
+  body_temperature:
+    min: 36.0
+    max: 40.0
+
+  blood_oxygen:
+    min: 85
+    max: 100
+
+  step_count:
+    max_increment: 20   # augmentation max par seconde
+
+  systolic:
+    min: 90
+    max: 180
+
+  diastolic:
+    min: 60
+    max: 120
+
+anomalies:
+  tachycardia_threshold: 160
+  hyperthermia_threshold: 38.5
+  hypoxia_threshold: 92
+  hypertension_systolic_threshold: 150
+  hypertension_diastolic_threshold: 100
+
+logging:
+  level: "INFO"
